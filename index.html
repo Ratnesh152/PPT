@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nexgen Innovation – Fleet Management (Business Central)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #e0f7fa;
+      --bg-alt: #ffffff;
+      --card: #ffffff;
+      --accent: #00bcd4;
+      --accent-soft: rgba(0, 188, 212, 0.12);
+      --accent2: #26a69a;
+      --text: #102a43;
+      --muted: #5a7184;
+      --border: #cbd2e1;
+      --shadow-soft: 0 15px 35px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #e0f7fa 0, #b2ebf2 40%, #e0f2f7 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      position: fixed;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: min(1120px, 100% - 16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-soft);
+      font-size: 12px;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-img {
+      width: 40px;
+      height: auto;
+      border-radius: 6px;
+      background: #c8f5f8;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #0b3b46;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .top-center {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill-key {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 10px;
+    }
+
+    /* SLIDE DECK */
+    .deck {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1120px, 100% - 16px);
+      height: calc(100vh - 104px);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: stretch;
+    }
+
+    .slide-frame {
+      flex: 1;
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #ffffff, #e0f7fa);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .slides {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 26px 24px 26px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(30px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .slide::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .slide::-webkit-scrollbar-thumb {
+      background: #cbd2e1;
+      border-radius: 999px;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .slide-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      color: #0f344b;
+    }
+
+    .slide-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .slide-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 14px;
+    }
+
+    .hero-heading {
+      font-size: 30px;
+      line-height: 1.2;
+      margin: 10px 0 10px;
+      color: #0f344b;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(to right, var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-soft);
+      font-size: 13px;
+    }
+
+    .card-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #0f344b;
+    }
+
+    .card ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card ul li {
+      margin-bottom: 4px;
+    }
+
+    .kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 8px;
+    }
+
+    .kpi-pill {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: 11px;
+      background: #f5fbff;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-weight: 600;
+      color: #0f344b;
+    }
+
+    .badge-soft {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 188, 212, 0.5);
+      background: var(--accent-soft);
+      color: #006064;
+      font-size: 11px;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0 8px;
+      font-size: 11px;
+    }
+
+    .pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f5fbff;
+      color: var(--muted);
+    }
+
+    .step-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .step-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 6px;
+      padding: 6px 7px;
+      border-radius: 12px;
+      border: 1px solid #dde3f0;
+      background: #f8fbff;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid #c8d2e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #4b5d73;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .step-body-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: #0f344b;
+    }
+
+    .status-list {
+      font-size: 12px;
+      color: var(--muted);
+      padding-left: 18px;
+      margin: 4px 0 0;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11px;
+    }
+
+    .chip {
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      background: #f8fafc;
+    }
+
+    /* BOTTOM NAV */
+    .slide-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #0f344b;
+      padding: 6px 12px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-primary {
+      border-color: rgba(0, 188, 212, 0.8);
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(0, 150, 170, 0.35);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 8px rgba(0, 188, 212, 0.7);
+    }
+
+    @media (max-width: 800px) {
+      body {
+        overflow: auto;
+      }
+      .deck {
+        position: static;
+        transform: none;
+        width: 100%;
+        height: auto;
+        padding: 76px 8px 10px;
+      }
+      .slide-frame {
+        height: auto;
+        min-height: calc(100vh - 130px);
+      }
+      .slide {
+        position: absolute;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .top-bar {
+        border-radius: 14px;
+        padding-inline: 10px;
+      }
+      .brand-title {
+        font-size: 12px;
+      }
+      .hero-heading {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="logo-block">
+      <img src="nexgen-logo.png" alt="Nexgen Innovation logo" class="logo-img" />
+      <div>
+        <div class="brand-title">NEXGEN INNOVATION</div>
+        <div class="brand-sub">Fleet Management Extension for D365 Business Central</div>
+      </div>
+    </div>
+    <div class="top-center">
+      <div id="slide-counter">Slide 1 of 8</div>
+    </div>
+    <div class="top-right">
+      <span class="pill-key">Use ← → or click Next</span>
+    </div>
+  </header>
+
+  <!-- SLIDE DECK -->
+  <main class="deck">
+    <div class="slide-frame">
+      <div class="slides">
+        <!-- SLIDE 1: TITLE -->
+        <section class="slide active" data-index="0">
+          <div class="slide-tag">Introduction</div>
+          <h1 class="hero-heading">
+            Fleet &amp; Vehicle Management
+            <span class="hero-highlight">inside Microsoft Dynamics 365 Business Central</span>
+          </h1>
+          <p class="slide-sub">
+            Nexgen Innovation’s Fleet Management solution manages vehicles, bookings, trips, expenses
+            and maintenance end-to-end – all using standard Business Central patterns (No. Series,
+            Role Centers, document attachments and reports).
+          </p>
+
+          <div class="two-col">
+            <div>
+              <div class="card">
+                <div class="card-label">What this solution covers</div>
+                <div class="card-title">End-to-end fleet operations</div>
+                <ul>
+                  <li>Vehicle master data with status, service intervals and mileage.</li>
+                  <li>Booking &amp; trip lifecycle from request to completion.</li>
+                  <li>Fuel, toll and repair expenses with vendor &amp; document linking.</li>
+                  <li>Preventive and breakdown maintenance tracking.</li>
+                  <li>Utilization, productivity and cost-per-KM analytics.</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-label">Business value</div>
+                <div class="card-title">Why customers care</div>
+                <ul>
+                  <li>Know which vehicles are available, booked, in transit or under maintenance.</li>
+                  <li>See true operating cost per vehicle using trips + expenses data.</li>
+                  <li>Reduce manual Excel tracking – everything lives inside Business Central.</li>
+                  <li>Audit-friendly: completed records are locked, bills are attached to entries.</li>
+                </ul>
+                <div class="chip-row">
+                  <span class="chip">Single source of truth</span>
+                  <span class="chip">ERP-native design</span>
+                  <span class="chip">Ready for management demos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: MODULE OVERVIEW -->
+        <section class="slide" data-index="1">
+          <div class="slide-title">Modules Overview</div>
+          <p class="slide-sub">
+            The extension is structured into clear functional modules, each delivered as Business Central
+            pages, reports and a dedicated Fleet Role Center.
+          </p>
+
+          <div class="kpi-row">
+            <div class="kpi-pill">
+              <span class="kpi-label">Vehicles</span>
+              <span class="kpi-value">Master data &amp; status</span>
+            </div>
+            <div class="kpi-pill">
+              <span class="kpi-label">Bookings &amp; Trips</span>
+              <span class="kpi-value">Daily operations</span>
+            </div>
+            <div class="kpi-pill">
+              <span class="kpi-label">Expenses</span>
+              <span class="kpi-value">Fuel &amp; costs</span>
+            </div>
+            <div class="kpi-pill">
+              <span class="kpi-label">Maintenance</span>
+              <span class="kpi-value">Service history</span>
+            </div>
+            <div class="kpi-pill">
+              <span class="kpi-label">Reports</span>
+              <span class="kpi-value">Utilization &amp; KPIs</span>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <div class="card">
+                <div class="card-label">Main modules</div>
+                <ul>
+                  <li><strong>Vehicle Management</strong> – trucks, trailers, vans, capacity &amp; mileage.</li>
+                  <li><strong>Booking &amp; Trip Management</strong> – planned vs. actual journeys.</li>
+                  <li><strong>Vehicle Expenses</strong> – fuel, tolls, repairs, insurance and tyres.</li>
+                  <li><strong>Maintenance</strong> – preventive, scheduled and breakdown service.</li>
+                  <li><strong>Reports &amp; Role Center</strong> – headlines, tiles and printed reports.</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-label">Design principles</div>
+                <ul>
+                  <li>Uses standard <strong>No. Series</strong> and posting logic from Business Central.</li>
+                  <li>Attachments stored with <strong>Document Attachment</strong> feature – no custom storage.</li>
+                  <li>Consistent <strong>status values</strong> across vehicles, trips and maintenance.</li>
+                  <li><strong>Completed</strong> records are read-only to protect historical data.</li>
+                  <li>Role Center headlines show availability, trips in progress and service due.</li>
+                </ul>
+                <div class="chip-row">
+                  <span class="chip">Low learning curve</span>
+                  <span class="chip">Aligned with BC UX</span>
+                  <span class="chip">Easy to support</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: VEHICLES & BOOKINGS -->
+        <section class="slide" data-index="2">
+          <div class="slide-title">Vehicle &amp; Booking Management</div>
+          <p class="slide-sub">
+            Start with a clean vehicle master, then manage bookings based on status and availability.
+          </p>
+
+          <div class="two-col">
+            <div>
+              <div class="card">
+                <div class="card-label">Vehicle Management</div>
+                <div class="card-title">Fleet → Vehicles</div>
+                <div class="pill-row">
+                  <span class="pill">Type (Truck, Trailer, Van)</span>
+                  <span class="pill">Capacity &amp; tonnage</span>
+                  <span class="pill">Current mileage</span>
+                </div>
+                <ul>
+                  <li>Each vehicle has a unique <strong>Vehicle No.</strong> from Fleet No. Series.</li>
+                  <li>Store model, year, registration, fuel type and ownership details.</li>
+                  <li>Maintain <strong>Last Service Date</strong> and <strong>Next Service KM/Date</strong>.</li>
+                  <li>Status: Available, Booked, In Transit, Maintenance, Out of Service.</li>
+                  <li>FactBox shows summary: total trips, KM, fuel efficiency and expenses.</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-label">Bookings &amp; Trips</div>
+                <div class="card-title">Operations → Vehicle Bookings</div>
+                <div class="pill-row">
+                  <span class="pill">Trip Type</span>
+                  <span class="pill">Customer / Vendor</span>
+                  <span class="pill">From / To Location</span>
+                </div>
+                <ul>
+                  <li>Create bookings with vehicle, driver, planned date &amp; estimated KM.</li>
+                  <li>Trip types: Sales Shipment, Transfer, Vendor Pickup, Return trip, Others.</li>
+                  <li>Status flow: <strong>Booked → In Progress → Completed / Cancelled</strong>.</li>
+                  <li>Starting a trip updates the Vehicle Status to <strong>In Transit</strong>.</li>
+                  <li>Completing a trip records actual KM &amp; time, then returns vehicle to <strong>Available</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: EXPENSES & MAINTENANCE -->
+        <section class="slide" data-index="3">
+          <div class="slide-title">Expense &amp; Maintenance Management</div>
+          <p class="slide-sub">
+            Capture every rupee spent on each vehicle and link it to actual trips and maintenance
+            history.
+          </p>
+
+          <div class="two-col">
+            <div>
+              <div class="card">
+                <div class="card-label">Vehicle Expenses</div>
+                <div class="card-title">Expenses → Vehicle Expenses</div>
+                <div class="pill-row">
+                  <span class="pill">Fuel</span>
+                  <span class="pill">Toll</span>
+                  <span class="pill">Repair</span>
+                  <span class="pill">Insurance</span>
+                  <span class="pill">Tyres</span>
+                </div>
+                <ul>
+                  <li>Each expense line is linked to a <strong>Vehicle No.</strong> and (optionally) a Trip.</li>
+                  <li>Amount is calculated from <strong>Quantity × Unit Price</strong> for fuel etc.</li>
+                  <li>Vendor No. auto-fills Vendor Name; store Invoice No. &amp; dates.</li>
+                  <li>Attach scanned bills using standard <strong>Document Attachments</strong>.</li>
+                  <li>Data flows into cost-per-KM and utilization reporting.</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-label">Maintenance</div>
+                <div class="card-title">Maintenance → Records / Service Due</div>
+                <div class="pill-row">
+                  <span class="pill">Preventive</span>
+                  <span class="pill">Scheduled</span>
+                  <span class="pill">Breakdown</span>
+                </div>
+                <ul>
+                  <li>Create maintenance entries with workshop, description, cost and next service KM.</li>
+                  <li><strong>Service Due</strong> list highlights vehicles where due date or KM is reached.</li>
+                  <li>While under maintenance, vehicle status is <strong>Maintenance</strong> (not bookable).</li>
+                  <li>Completion updates service history &amp; recalculates next service plan.</li>
+                  <li>All costs are available for analysis by vehicle, period and maintenance type.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: DAILY WORKFLOW -->
+        <section class="slide" data-index="4">
+          <div class="slide-title">Daily Operations Workflow</div>
+          <p class="slide-sub">
+            Use this script during demos – it matches how transport teams work day-to-day.
+          </p>
+
+          <div class="two-col">
+            <div>
+              <div class="card">
+                <div class="card-label">Operations Flow</div>
+                <div class="card-title">From dashboard to day-end</div>
+                <ul class="step-list">
+                  <li class="step-item">
+                    <div class="step-num">1</div>
+                    <div>
+                      <div class="step-body-title">Review Fleet Role Center</div>
+                      <div>Check headlines: available vehicles, trips in progress, vehicles with service due.</div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <div class="step-num">2</div>
+                    <div>
+                      <div class="step-body-title">Create Vehicle Bookings</div>
+                      <div>Operations books vehicles for deliveries/pickups, assigning driver, route and planned KM.</div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <div class="step-num">3</div>
+                    <div>
+                      <div class="step-body-title">Start Trips</div>
+                      <div>On departure, change status to <strong>In Progress</strong>; vehicle becomes <strong>In Transit</strong>.</div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <div class="step-num">4</div>
+                    <div>
+                      <div class="step-body-title">Complete Trips</div>
+                      <div>Enter start/end odometer, actual dates and fuel refills. System calculates total KM and efficiency.</div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <div class="step-num">5</div>
+                    <div>
+                      <div class="step-body-title">Record Expenses</div>
+                      <div>Finance/operations capture fuel, toll and repair costs and attach bills against the vehicle.</div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <div class="step-num">6</div>
+                    <div>
+                      <div class="step-body-title">Review Reports</div>
+                      <div>Supervisors open Fleet Productivity &amp; Utilization reports to plan tomorrow’s routes.</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-label">Status model</div>
+                <div class="card-title">Common statuses across the system</div>
+                <ul class="status-list">
+                  <li>🟢 <strong>Available</strong> – vehicle is free for booking.</li>
+                  <li>🟡 <strong>Booked</strong> – reserved for a trip.</li>
+                  <li>🔵 <strong>In Transit / In Progress</strong> – currently running.</li>
+                  <li>🟠 <strong>Maintenance</strong> – in workshop, not bookable.</li>
+                  <li>🔴 <strong>Out of Service</strong> – inactive or decommissioned.</li>
+                  <li>✅ <strong>Completed</strong> – trips, bookings, maintenance locked for edits.</li>
+                  <li>❌ <strong>Cancelled</strong> – booking created but no trip executed.</li>
+                </ul>
+                <div class="chip-row">
+                  <span class="chip">Same terms on all pages</span>
+                  <span class="chip">Easy for users to understand</span>
+                  <span class="chip">Supports strong audit trail</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 6: REPORTS -->
+        <section class="slide" data-index="5">
+          <div class="slide-title">Reports &amp; KPIs</div>
+          <p class="slide-sub">
+            Management can see fleet performance from different angles: cost, utilization and efficiency.
+          </p>
+
+          <div class="two-col">
+            <div>
+              <div class="card">
+                <div class="card-label">Key reports</div>
+                <div class="card-title">Decision-making views</div>
+                <ul>
+                  <li><strong>Fleet Productivity Report</strong> –
+                    trips, KM, fuel, expenses and cost per KM by vehicle and period.</li>
+                  <li><strong>Vehicle Utilization Report</strong> –
+                    days in use vs. idle vs. under maintenance.</li>
+                  <li><strong>Vehicle Statistics FactBox</strong> –
+                    month-to-date trips, average fuel efficiency and total expenses.</li>
+                  <li>All reports use standard Business Central filters (vehicle, date, type, status).</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-label">How to demo reports</div>
+                <div class="card-title">Talking points for stakeholders</div>
+                <ul>
+                  <li>Highlight vehicles with highest cost per KM and discuss why (age, routes, maintenance).</li>
+                  <li>Show under-utilized vehicles and potential to reassign or sell.</li>
+                  <li>Compare fuel efficiency across drivers or routes.</li>
+                  <li>Demonstrate how expense entries immediately impact analytics.</li>
+                </ul>
+                <div class="chip-row">
+                  <span class="chip">Cost transparency</span>
+                  <span class="chip">Operational efficiency</span>
+                  <span class="chip">Supports budgeting</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 7: SETUP & TECH -->
+        <section class="slide" data-index="6">
+          <div class="slide-title">Setup &amp; Technical Notes</div>
+          <p class="slide-sub">
+            Before go-live, administrators configure No. Series, vehicle types and basic rules.
+          </p>
+
+          <div class="two-col">
+            <div>
+              <div class="card">
+                <div class="card-label">Configuration</div>
+                <div class="card-title">What must be set up</div>
+                <ul>
+                  <li><strong>Fleet No. Series Setup</strong> – Vehicle, Booking, Maintenance and Expense Nos.</li>
+                  <li>Create or reuse BC <strong>No. Series</strong> codes (VEHICLE, BOOKING, MAINT, EXP).</li>
+                  <li>Define default <strong>Vehicle Types</strong> with typical capacity and fuel.</li>
+                  <li>Ensure <strong>Document Attachments</strong> are available for bills and receipts.</li>
+                  <li>Assign the <strong>Fleet Management Role Center</strong> to dispatch/operations users.</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-label">Technical approach</div>
+                <div class="card-title">BC-native extension</div>
+                <ul>
+                  <li>Developed as a Business Central extension using AL tables, pages and reports.</li>
+                  <li>Follows BC patterns for validations, lookups and permission handling.</li>
+                  <li>No external database – all data stored in standard BC company database.</li>
+                  <li>Ready for further integration with Sales, Purchases and Finance if required.</li>
+                  <li>Can be extended with Power BI or Copilot scenarios for advanced analytics.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: DEMO SCRIPT & CLOSE -->
+        <section class="slide" data-index="7">
+          <div class="slide-title">Demo Script &amp; Closing Slide</div>
+          <p class="slide-sub">
+            Use this flow to run a complete end-to-end demo in 5–7 minutes.
+          </p>
+
+          <div class="two-col">
+            <div>
+              <div class="card">
+                <div class="card-label">Live demo flow</div>
+                <div class="card-title">Step-by-step</div>
+                <ul>
+                  <li>Open the <strong>Fleet Management Role Center</strong> and show KPI tiles/headlines.</li>
+                  <li>Drill into <strong>Vehicles</strong> – show status colours and service-due examples.</li>
+                  <li>Create a new <strong>Vehicle Booking</strong> for a selected available vehicle.</li>
+                  <li>Start the trip, showing how vehicle status moves to <strong>In Transit</strong>.</li>
+                  <li>Complete the trip, enter mileage &amp; fuel – display updated statistics on Vehicle Card.</li>
+                  <li>Post a <strong>fuel expense</strong> and attach a sample bill.</li>
+                  <li>Open <strong>Fleet Productivity Report</strong> filtered on this vehicle and today’s date.</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-label">Wrap-up</div>
+                <div class="card-title">Key messages for stakeholders</div>
+                <ul>
+                  <li>All fleet activities – bookings, trips, expenses, maintenance – live inside Business Central.</li>
+                  <li>Management gets real-time visibility of utilization, cost and performance.</li>
+                  <li>Audit and compliance are simpler due to locked completed records and attached documents.</li>
+                  <li>Nexgen Innovation can further customize reports and integrations for specific customers.</li>
+                </ul>
+                <div class="chip-row">
+                  <span class="chip">Nexgen Innovation – Fleet Management</span>
+                  <span class="chip">Built on Dynamics 365 Business Central</span>
+                  <span class="chip">Ready for customer demos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="slide-nav">
+      <div class="nav-buttons">
+        <button class="btn" id="prev-btn">← Previous</button>
+        <button class="btn btn-primary" id="next-btn">Next →</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const total = slides.length;
+    let current = 0;
+
+    const counterEl = document.getElementById("slide-counter");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const dotsContainer = document.getElementById("dots");
+
+    // Build dots
+    slides.forEach((_, idx) => {
+      const d = document.createElement("div");
+      d.className = "dot" + (idx === 0 ? " active" : "");
+      d.dataset.index = idx;
+      d.addEventListener("click", () => goToSlide(idx));
+      dotsContainer.appendChild(d);
+    });
+
+    function updateUI() {
+      slides.forEach((s, i) => {
+        s.classList.toggle("active", i === current);
+      });
+      const dots = dotsContainer.querySelectorAll(".dot");
+      dots.forEach((d, i) => {
+        d.classList.toggle("active", i === current);
+      });
+      counterEl.textContent = `Slide ${current + 1} of ${total}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === total - 1;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= total) return;
+      current = index;
+      updateUI();
+    }
+
+    prevBtn.addEventListener("click", () => goToSlide(current - 1));
+    nextBtn.addEventListener("click", () => goToSlide(current + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        goToSlide(current + 1);
+      } else if (e.key === "ArrowLeft") {
+        goToSlide(current - 1);
+      }
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>

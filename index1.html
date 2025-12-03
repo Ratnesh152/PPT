@@ -1,0 +1,1115 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fleet Management System – Business Central Extension</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #020617;
+      --card: #0b1120;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --danger: #f97373;
+      --warning: #facc15;
+      --info: #38bdf8;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* NAVBAR */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.95));
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      margin: 8px auto 24px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      max-width: 980px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #22c55e, #16a34a, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: #ecfdf5;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4),
+        0 12px 30px rgba(34, 197, 94, 0.45);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .nav-cta {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(15, 23, 42, 0.9));
+      color: #bbf7d0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 0 0 1px rgba(21, 128, 61, 0.5), 0 12px 28px rgba(22, 163, 74, 0.45);
+      white-space: nowrap;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.9);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 28px;
+      margin-bottom: 40px;
+      align-items: center;
+    }
+
+    .hero-left {
+      padding-right: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    h1 {
+      font-size: 32px;
+      line-height: 1.2;
+      margin: 0 0 12px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 span {
+      background: linear-gradient(to right, #22c55e, #a3e635);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 22px 0 18px;
+    }
+
+    .kpi-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 8px 12px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .kpi-label {
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      color: #052e16;
+      box-shadow: 0 14px 30px rgba(34, 197, 94, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary span.icon,
+    .btn-ghost span.icon {
+      font-size: 15px;
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 16px;
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-card-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(52, 211, 153, 0.6);
+      color: #bbf7d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .hero-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .metric-card {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 8px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .metric-chip-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+
+    .metric-chip {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+    }
+
+    .metric-value.ok {
+      color: #4ade80;
+    }
+
+    .metric-value.warn {
+      color: #facc15;
+    }
+
+    .metric-value.bad {
+      color: #f97373;
+    }
+
+    .hero-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .legend-dot.available {
+      background: #22c55e;
+    }
+
+    .legend-dot.booked {
+      background: #facc15;
+    }
+
+    .legend-dot.transit {
+      background: #38bdf8;
+    }
+
+    .legend-dot.maint {
+      background: #fb923c;
+    }
+
+    .legend-dot.out {
+      background: #f97373;
+    }
+
+    /* SECTIONS */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 400px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 14px 14px 12px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.96);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge-soft {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card ul li {
+      margin-bottom: 4px;
+    }
+
+    /* WORKFLOW */
+    .workflow {
+      display: grid;
+      grid-template-columns: 2.4fr 3fr;
+      gap: 16px;
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      margin-bottom: 8px;
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    .step-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .step-body-title {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .step-body-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-legend-list {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .status-legend-list li {
+      margin-bottom: 3px;
+    }
+
+    /* REPORTS / DEMO SCENARIOS */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid rgba(55, 65, 81, 0.9);
+      margin-top: 32px;
+      padding-top: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .workflow,
+      .two-col,
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .nav {
+        border-radius: 18px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        margin-top: 10px;
+      }
+      .grid,
+      .workflow,
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="nav">
+      <div class="nav-left">
+        <div class="logo">FM</div>
+        <div>
+          <div class="brand-title">Fleet Management</div>
+          <div class="brand-sub">Business Central Extension</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#modules">Modules</a>
+        <a href="#workflow">Daily Workflow</a>
+        <a href="#reports">Reports</a>
+        <a href="#setup">Setup</a>
+      </nav>
+      <button class="nav-cta">
+        <span class="dot-live"></span>
+        Demo Script Ready
+      </button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>Single Role Center for Vehicles, Trips & Expenses</span>
+        </div>
+        <h1>
+          Fleet & Vehicle Management <span>built inside Dynamics 365 Business Central</span>
+        </h1>
+        <p class="hero-sub">
+          Control your trucks, trailers and vans end-to-end:
+          from vehicle setup and booking to trip completion,
+          expenses, maintenance and analytics – all directly in Business Central.
+        </p>
+
+        <div class="hero-kpis">
+          <div class="kpi-pill">
+            <span class="kpi-label">Trips In Progress</span>
+            <span class="kpi-value">7</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">Available Vehicles</span>
+            <span class="kpi-value">24</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">Service Due</span>
+            <span class="kpi-value">3</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToId('workflow')">
+            <span class="icon">▶</span>
+            Walk me through a day
+          </button>
+          <button class="btn-ghost" onclick="scrollToId('modules')">
+            <span class="icon">⛭</span>
+            Explore modules
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div>
+              <div class="hero-card-title">Fleet Management Role Center</div>
+              <div class="hero-card-sub">Smart Headlines & KPI Dashboard</div>
+            </div>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              Live data
+            </div>
+          </div>
+
+          <div class="hero-metrics-grid">
+            <div class="metric-card">
+              <div class="metric-label">Trips</div>
+              <div class="metric-value ok">7 / 32</div>
+              <div class="metric-chip-row">
+                <span class="metric-chip">In Progress</span>
+                <span class="metric-chip">Completed</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Fleet Status</div>
+              <div class="metric-value warn">24 / 30</div>
+              <div class="metric-chip-row">
+                <span class="metric-chip">Available</span>
+                <span class="metric-chip">In Transit</span>
+                <span class="metric-chip">Maintenance</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Maintenance</div>
+              <div class="metric-value bad">3 Due</div>
+              <div class="metric-chip-row">
+                <span class="metric-chip">Service Due</span>
+                <span class="metric-chip">Scheduled</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-footer">
+            <div class="legend">
+              <div class="legend-item">
+                <span class="legend-dot available"></span> Available
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot booked"></span> Booked
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot transit"></span> In Transit
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot maint"></span> Maintenance
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot out"></span> Out of Service
+              </div>
+            </div>
+            <span>All statuses synced from BC tables</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULES -->
+    <section id="modules" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Functional Modules</div>
+          <div class="section-sub">
+            Each module is a Business Central page set with number series,
+            document attachments and status protection for completed records.
+          </div>
+        </div>
+        <div class="pill-row">
+          <div class="pill">Vehicles</div>
+          <div class="pill">Bookings & Trips</div>
+          <div class="pill">Expenses</div>
+          <div class="pill">Maintenance</div>
+          <div class="pill">Reports</div>
+          <div class="pill">System Setup</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Vehicle Management -->
+        <article class="card">
+          <div class="card-label">Module</div>
+          <div class="card-title">Vehicle Management</div>
+          <div class="card-badge-row">
+            <span class="badge-soft">Fleet → Vehicles</span>
+            <span class="badge-soft">Status-driven</span>
+          </div>
+          <ul>
+            <li>Maintain trucks, trailers, vans with type, model, year and current mileage.</li>
+            <li>Auto-generated <strong>No.</strong> from Fleet No. Series or manual entry with validation.</li>
+            <li>Service interval, last service date and next service KM auto-calculated.</li>
+            <li>Vehicle status: Available, Booked, In Transit, Maintenance, Out of Service.</li>
+          </ul>
+        </article>
+
+        <!-- Booking & Trips -->
+        <article class="card">
+          <div class="card-label">Module</div>
+          <div class="card-title">Booking & Trip Management</div>
+          <div class="card-badge-row">
+            <span class="badge-soft">Operations → Vehicle Bookings</span>
+            <span class="badge-soft">Role Center quick action</span>
+          </div>
+          <ul>
+            <li>Create bookings by vehicle, driver, trip type and locations.</li>
+            <li>Trip types: Sales Shipment, Transfer Shipment, Vendor Pickup, Return Trip.</li>
+            <li>Status flow: <strong>Booked → In Progress → Completed</strong>.</li>
+            <li>Trip completion records actual dates, KM, fuel and updates vehicle mileage & status.</li>
+          </ul>
+        </article>
+
+        <!-- Expense -->
+        <article class="card">
+          <div class="card-label">Module</div>
+          <div class="card-title">Expense Management</div>
+          <div class="card-badge-row">
+            <span class="badge-soft">Expenses → Vehicle Expenses</span>
+            <span class="badge-soft">Document Attachments</span>
+          </div>
+          <ul>
+            <li>Record fuel, tolls, lubricants, repairs, insurance and tyre costs per vehicle.</li>
+            <li>Auto-calculated amount = quantity × unit price with mileage capture.</li>
+            <li>Vendor integration: Vendor No., auto-filled Vendor Name and invoice reference.</li>
+            <li>Attach scanned bills and receipts using standard BC document attachments.</li>
+          </ul>
+        </article>
+
+        <!-- Maintenance -->
+        <article class="card">
+          <div class="card-label">Module</div>
+          <div class="card-title">Maintenance Management</div>
+          <div class="card-badge-row">
+            <span class="badge-soft">Maintenance → Records</span>
+            <span class="badge-soft">Service Due view</span>
+          </div>
+          <ul>
+            <li>Schedule preventive, breakdown and emergency maintenance per vehicle.</li>
+            <li>Service provider, cost and next service KM captured against each entry.</li>
+            <li>“Service Due” page lists vehicles where next service date / KM is reached.</li>
+            <li>Completing maintenance updates service history and releases vehicle to Available.</li>
+          </ul>
+        </article>
+
+        <!-- Reports -->
+        <article class="card">
+          <div class="card-label">Module</div>
+          <div class="card-title">Reports & Analytics</div>
+          <div class="card-badge-row">
+            <span class="badge-soft">Reports → Fleet Productivity</span>
+            <span class="badge-soft">Reports → Vehicle Utilization</span>
+          </div>
+          <ul>
+            <li>Fleet Productivity: total trips, KM, fuel efficiency and cost per KM.</li>
+            <li>Utilization: bookings vs completed trips, availability, maintenance days and cancellations.</li>
+            <li>Vehicle Card FactBox shows monthly trips, average fuel efficiency and expenses.</li>
+            <li>Date, vehicle and type filters use native BC report filtering.</li>
+          </ul>
+        </article>
+
+        <!-- Setup -->
+        <article class="card">
+          <div class="card-label">Module</div>
+          <div class="card-title">System Setup</div>
+          <div class="card-badge-row">
+            <span class="badge-soft">Administration → Fleet No. Series</span>
+            <span class="badge-soft">BC No. Series</span>
+          </div>
+          <ul>
+            <li>Central number series setup for Vehicles, Bookings, Maintenance and Expenses.</li>
+            <li>Default Nos., manual Nos. and validation aligned with standard BC behaviour.</li>
+            <li>Pre-configured vehicle types (TRUCK-H, TRUCK-L, TRAILER, VAN) with capacity and fuel.</li>
+            <li>Key business rules: completed records are locked to protect historical data.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- DAILY WORKFLOW -->
+    <section id="workflow" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Typical Day in Fleet Operations</div>
+          <div class="section-sub">
+            Use this script when presenting to users – it matches the recommended daily workflow in the system.
+          </div>
+        </div>
+        <div class="pill-row">
+          <div class="pill">Operations Role Center</div>
+          <div class="pill">Status-driven</div>
+          <div class="pill">Audit friendly</div>
+        </div>
+      </div>
+
+      <div class="workflow">
+        <div>
+          <ul class="steps">
+            <li class="step-item">
+              <div class="step-circle">01</div>
+              <div>
+                <div class="step-body-title">Start with Fleet Dashboard</div>
+                <div class="step-body-sub">
+                  Check Smart Headlines: Available vehicles, trips in progress and vehicles needing service.
+                  Use the “Service Due” list to plan workshops for the day.
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-circle">02</div>
+              <div>
+                <div class="step-body-title">Create Bookings</div>
+                <div class="step-body-sub">
+                  Operations team creates Vehicle Bookings for deliveries, pickups or internal movements,
+                  assigning vehicle, driver, trip type and estimated KM.
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-circle">03</div>
+              <div>
+                <div class="step-body-title">Start Trips</div>
+                <div class="step-body-sub">
+                  When a vehicle leaves, “Start Trip” converts the booking to In Progress and
+                  changes the Vehicle Status to In Transit.
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-circle">04</div>
+              <div>
+                <div class="step-body-title">Complete Trips & Update Mileage</div>
+                <div class="step-body-sub">
+                  On return, the user enters start/end mileage, actual dates and fuel consumed.
+                  The system calculates total KM, fuel efficiency and updates the Vehicle Card.
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-circle">05</div>
+              <div>
+                <div class="step-body-title">Record Expenses & Attach Bills</div>
+                <div class="step-body-sub">
+                  Finance / operations immediately post fuel, toll and maintenance expenses,
+                  link vendor invoices and upload receipts – keeping audit documents with each entry.
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-circle">06</div>
+              <div>
+                <div class="step-body-title">Review Reports & Plan Next Day</div>
+                <div class="step-body-sub">
+                  Supervisors use Fleet Productivity and Vehicle Utilization reports to
+                  analyze cost per KM, fuel efficiency and utilization before planning tomorrow’s routes.
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Status Codes</div>
+          <div class="card-title">Key Indicators Used Across the Solution</div>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">
+            The same status terminology appears in Vehicle, Booking, Trip and Maintenance pages,
+            making it easy for business users to understand data at a glance.
+          </p>
+          <ul class="status-legend-list">
+            <li>🟢 <strong>Available</strong> – vehicle is free for booking</li>
+            <li>🟡 <strong>Booked</strong> – reserved for a scheduled trip</li>
+            <li>🔵 <strong>In Transit / In Progress</strong> – currently running a trip</li>
+            <li>🟠 <strong>Maintenance</strong> – under service, not bookable</li>
+            <li>🔴 <strong>Out of Service</strong> – inactive or decommissioned</li>
+            <li>✅ <strong>Completed</strong> – trips, bookings and maintenance records are locked for changes</li>
+            <li>❌ <strong>Cancelled</strong> – booking created but no trip executed</li>
+          </ul>
+          <p style="font-size:11px;color:var(--muted);margin-top:6px;">
+            Completed records are intentionally non-editable to protect historical and financial data.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTS & DEMO SCENARIOS -->
+    <section id="reports" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Reports & Demo Scenarios</div>
+          <div class="section-sub">
+            Use these scenarios during your presentation to highlight the value
+            of the data captured by the extension.
+          </div>
+        </div>
+        <div class="pill-row">
+          <div class="pill">Cost per KM</div>
+          <div class="pill">Fuel Efficiency</div>
+          <div class="pill">Utilization</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label">Reports</div>
+          <div class="card-title">Decision-making Views</div>
+          <ul>
+            <li>
+              <strong>Fleet Productivity Report</strong> – compare vehicles by
+              trips, KM, fuel, expenses and cost per KM over a period.
+            </li>
+            <li>
+              <strong>Vehicle Utilization Report</strong> – measure how many days
+              each vehicle is in use, idle or under maintenance.
+            </li>
+            <li>
+              <strong>Vehicle Statistics FactBox</strong> – on the Vehicle Card, show
+              month-to-date trips, fuel efficiency and total expenses.
+            </li>
+          </ul>
+          <div class="chip-row">
+            <span class="chip">Highlight high-cost vehicles</span>
+            <span class="chip">Show under-utilized assets</span>
+            <span class="chip">Explain maintenance impact</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Demo Script</div>
+          <div class="card-title">Suggested Live Demo Flow</div>
+          <ul>
+            <li>Open the Fleet Management Role Center and show KPI tiles.</li>
+            <li>Create a new Vehicle Booking from an Available vehicle.</li>
+            <li>Start the trip from the booking and show status changes.</li>
+            <li>Complete the trip with mileage & fuel, then show Vehicle Card update.</li>
+            <li>Record a fuel Expense and attach a sample fuel bill.</li>
+            <li>Open Fleet Productivity report and filter on this vehicle and date.</li>
+          </ul>
+          <div class="chip-row">
+            <span class="chip">End-to-end in 5–7 minutes</span>
+            <span class="chip">Perfect for stakeholder demo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Technical & Setup Notes</div>
+          <div class="section-sub">
+            For consultants and admins: key configurations required before going live.
+          </div>
+        </div>
+        <div class="pill-row">
+          <div class="pill">BC No. Series</div>
+          <div class="pill">Document Attachments</div>
+          <div class="pill">Role Center</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label">Configuration</div>
+          <div class="card-title">Before First Use</div>
+          <ul style="font-size:12px;color:var(--muted);">
+            <li>
+              Configure <strong>Fleet No. Series Setup</strong> for Vehicles, Bookings,
+              Maintenance and Expense entries (Administration → Fleet No. Series).
+            </li>
+            <li>
+              Create or link underlying <strong>No. Series</strong> codes (VEHICLE, BOOKING, MAINT, EXPENSE)
+              and mark them as Default Nos. if auto numbering is required.
+            </li>
+            <li>
+              Review and adjust <strong>Vehicle Types</strong> for capacity, tonnage and fuel
+              based on the customer’s fleet.
+            </li>
+            <li>
+              Ensure <strong>Document Attachments</strong> feature is enabled in BC for storing bills and receipts.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Governance</div>
+          <div class="card-title">Data Protection & Best Practices</div>
+          <ul style="font-size:12px;color:var(--muted);">
+            <li>Completed bookings, trips and maintenance records are read-only.</li>
+            <li>Audit history and attachments sit in standard BC tables – no custom storage.</li>
+            <li>Use filters by status (In Progress, Completed, Cancelled) to analyze operational stages.</li>
+            <li>Review KPIs and reports monthly to optimize routes, maintenance schedules and fuel spend.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>Fleet Management System v2.0 – Business Central Extension</span>
+      <span>Designed for trucks, trailers, vans and mixed fleets.</span>
+    </footer>
+  </div>
+
+  <script>
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  </script>
+</body>
+</html> -->
